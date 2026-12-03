@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navaja Barbería, Surco (demo)</title>
+  <meta name="description" content="Cortes, fades, barba y diseños en Santiago de Surco. Elige tu barbero y tu hora, y reserva por WhatsApp sin hacer cola.">
+  <meta name="theme-color" content="#14213D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213D'/%3E%3Crect x='11' y='4' width='10' height='24' rx='5' fill='%23fff'/%3E%3Cpath d='M11 10l10-5v5L11 15zM11 20l10-5v5L11 25z' fill='%23C8102E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="aviso-demo">
+    <p>Página de ejemplo hecha por <strong>BALMES CODE</strong>. Tu barbería puede verse así.</p>
+    <a data-contacto-balmes href="#">Quiero una web así</a>
+  </div>
+
+  <header class="cabecera">
+    <a class="marca" href="#inicio">Navaja <span>Barbería</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#reserva">Reservar</a>
+      <a href="#precios">Precios</a>
+      <a href="#barberos">Barberos</a>
+      <a href="#local">Horario</a>
+    </nav>
+    <a class="btn btn--chico" href="#reserva">Reservar turno</a>
+  </header>
+
+  <main id="inicio">
+    <section class="portada">
+      <div class="portada__texto">
+        <p class="estado" data-estado>Revisando horario…</p>
+        <h1>Sin cola. Eliges barbero y hora, y llegas directo a la silla.</h1>
+        <p class="portada__bajada">Fades, cortes clásicos con tijera, barba con toalla caliente y diseños. En Santiago de Surco desde 2016.</p>
+        <div class="portada__acciones">
+          <a class="btn" href="#reserva">Ver horas libres</a>
+          <a class="enlace" href="#precios">Ver precios</a>
+        </div>
+      </div>
+      <div class="poste" aria-hidden="true">
+        <div class="poste__tapa"></div>
+        <div class="poste__tubo"><div class="poste__franjas"></div></div>
+        <div class="poste__tapa"></div>
+      </div>
+    </section>
+
+    <section class="reserva" id="reserva" aria-labelledby="reserva-titulo">
+      <div class="reserva__cabeza">
+        <h2 id="reserva-titulo">Reserva tu turno</h2>
+        <p>Elige qué te vas a hacer, con quién y a qué hora. Te confirmamos por WhatsApp.</p>
+      </div>
+
+      <form class="reserva__pasos" data-reserva>
+        <fieldset class="paso">
+          <legend><span class="paso__num">1</span> Qué te haces</legend>
+          <div class="lista-opciones" data-servicios></div>
+          <p class="extras__titulo">Agrega si quieres</p>
+          <div class="extras" data-extras></div>
+        </fieldset>
+
+        <fieldset class="paso">
+          <legend><span class="paso__num">2</span> Con quién</legend>
+          <div class="lista-opciones" data-barberos></div>
+        </fieldset>
+
+        <fieldset class="paso">
+          <legend><span class="paso__num">3</span> A qué hora</legend>
+          <div class="dias" role="radiogroup" aria-label="Día">
+            <label><input type="radio" name="dia" value="0" checked><span>Hoy</span></label>
+            <label><input type="radio" name="dia" value="1"><span>Mañana</span></label>
+          </div>
+          <div class="horas" data-horas></div>
+          <p class="horas__leyenda"><span class="muestra muestra--libre"></span> Libre <span class="muestra muestra--ocupada"></span> Ocupada</p>
+        </fieldset>
+
+        <div class="resumen" aria-live="polite">
+          <p class="resumen__texto" data-resumen>Elige una hora para ver tu reserva.</p>
+          <p class="resumen__total"><span>Total</span> <strong data-total>S/ 0</strong></p>
+          <button class="btn btn--rojo" type="submit" data-confirmar disabled>Reservar por WhatsApp</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="seccion" id="precios" aria-labelledby="precios-titulo">
+      <div class="pizarra">
+        <h2 id="precios-titulo">Precios</h2>
+        <ul class="pizarra__lista" data-pizarra></ul>
+        <p class="pizarra__nota">Pagas al terminar, con efectivo, Yape, Plin o tarjeta.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="barberos" aria-labelledby="barberos-titulo">
+      <h2 class="seccion__titulo" id="barberos-titulo">Barberos</h2>
+      <ul class="barberos" data-fichas></ul>
+    </section>
+
+    <section class="seccion seccion--estilos" aria-labelledby="estilos-titulo">
+      <h2 class="seccion__titulo" id="estilos-titulo">Cortes que más nos piden</h2>
+      <ul class="estilos">
+        <li>Low fade</li><li>Mid fade</li><li>Burst fade</li><li>Taper</li><li>Mullet moderno</li>
+        <li>Crop texturizado</li><li>Clásico con tijera</li><li>Buzz cut</li><li>Pompadour</li><li>Barba perfilada</li>
+      </ul>
+      <p class="estilos__nota">¿No sabes cómo se llama el corte que quieres? Trae una foto y lo hacemos igual.</p>
+    </section>
+
+    <section class="seccion seccion--partida" id="local" aria-labelledby="horario-titulo">
+      <div>
+        <h2 class="seccion__titulo" id="horario-titulo">Horario</h2>
+        <table class="horario" data-horario>
+          <tbody>
+            <tr data-fila="semana"><th scope="row">Lunes a sábado</th><td>10:00 a. m. – 9:00 p. m.</td></tr>
+            <tr data-fila="domingo"><th scope="row">Domingo</th><td>10:00 a. m. – 6:00 p. m.</td></tr>
+          </tbody>
+        </table>
+        <p class="local__dir">Av. de Ejemplo 789, Santiago de Surco. Frente al parque, con estacionamiento.</p>
+      </div>
+      <iframe class="mapa" title="Mapa de Santiago de Surco" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Santiago+de+Surco,+Lima&z=14&output=embed"></iframe>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Navaja Barbería</strong>, Av. de Ejemplo 789, Santiago de Surco. Teléfono 999 000 000.</p>
+    <p class="pie__demo">Barbería ficticia. Página de ejemplo diseñada por BALMES CODE.</p>
+  </footer>
+
+  <dialog class="dialogo" data-dialogo aria-labelledby="dialogo-titulo">
+    <h2 id="dialogo-titulo">Así le llegaría el mensaje a la barbería</h2>
+    <p class="burbuja" data-dialogo-mensaje></p>
+    <p>En la web real, este botón abre el WhatsApp de la barbería con el mensaje ya escrito. El cliente solo toca Enviar.</p>
+    <div class="dialogo__acciones">
+      <a class="btn btn--rojo" data-contacto-balmes href="#">Quiero una web así</a>
+      <button class="enlace" type="button" data-cerrar>Seguir viendo</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
